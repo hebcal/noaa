@@ -47,12 +47,12 @@
     "node": ">=18"
   },
   "devDependencies": {
-    "@types/node": "26.6.5",
-    "oxlint": "^1.87.0",
-    "prettier": "^3.9.10",
+    "@types/node": "26.6.11",
+    "oxlint": "^1.95.0",
+    "prettier": "^3.10.1",
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "temporal-polyfill": "^1.0.5"
+    "temporal-polyfill": "^1.0.9"
   }
 }
