@@ -4,7 +4,7 @@ sunrise and sunset via NOAA algorithm with elevation, based on KosherJava
 ## Introduction
 This is a TypeScript port of the `GeoLocation` and `NOAACalculator` classes from
 [KosherJava](https://github.com/KosherJava/zmanim). It uses the native JavaScript
-`Date` and `Intl`, has no dependencies, and runs in Node.js 24+ and modern browsers.
+`Date` and `Intl`, has no dependencies, and runs in Node.js 22+ and modern browsers.
 
 ## Installation
 ```bash
