@@ -1,6 +1,6 @@
 {
   "name": "@hebcal/noaa",
-  "version": "0.12.4",
+  "version": "0.50.0",
   "description": "sunrise and sunset via NOAA algorithm with elevation, based on KosherJava",
   "author": "Michael J. Radwin (https://github.com/mjradwin)",
   "contributors": [
@@ -20,6 +20,7 @@
   "module": "dist/index.js",
   "typings": "dist/index.d.ts",
   "type": "module",
+  "sideEffects": false,
   "exports": {
     ".": "./dist/index.js"
   },
@@ -31,7 +32,7 @@
     "fix": "oxlint --fix && prettier --write src",
     "lint": "oxlint && prettier --check src",
     "prepare": "npm run build",
-    "pretest": "npm run build"
+    "pretest": "npm run build && tsc -p test"
   },
   "keywords": [
     "zmanim",
@@ -44,15 +45,12 @@
     "dist/*"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=24"
   },
   "devDependencies": {
     "@types/node": "26.6.12",
-    "oxlint": "^1.98.0",
+    "oxlint": "^1.100.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2"
-  },
-  "dependencies": {
-    "temporal-polyfill": "^1.0.9"
   }
 }
