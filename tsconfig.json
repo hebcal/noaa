@@ -1,10 +1,16 @@
 {
   "compilerOptions": {
-    "target": "es2022",
-    "lib": ["es2022", "esnext.temporal"],
+    "target": "es2023",
+    "lib": ["es2023"],
+    "types": [],
     "module": "nodenext",
     "moduleResolution": "nodenext",
     "strict": true,
+    "noImplicitOverride": true,
+    "noUncheckedIndexedAccess": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
     "declaration": true,
     "rootDir": "./src",
     "outDir": "./dist"
