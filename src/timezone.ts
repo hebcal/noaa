@@ -20,6 +20,14 @@ function getFormatter(timeZone: string): Intl.DateTimeFormat {
   return formatter;
 }
 
+/**
+ * Checks that a time zone exists. This is cheap once the zone has been used.
+ * @throws {RangeError} if the time zone is unknown
+ */
+export function checkTimeZone(timeZone: string): void {
+  getFormatter(timeZone);
+}
+
 /** `GMT`, `GMT-05:00`, or for historical local mean time `GMT-04:56:02` */
 const OFFSET_PATTERN = /GMT(?:([+-])(\d\d):(\d\d)(?::(\d\d))?)?$/;
 

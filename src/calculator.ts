@@ -11,6 +11,7 @@ import {
   DAY_MILLIS,
   HOUR_MILLIS,
   MINUTE_MILLIS,
+  checkTimeZone,
   wallTimeToEpochMillis,
 } from './timezone.js';
 import {acosDegrees} from './trig.js';
@@ -127,9 +128,16 @@ export class NOAACalculator {
     this.solarRadius = solarRadius;
     this.earthRadius = earthRadius;
     this.dayMillis = localDateToDayMillis(date);
-    this.solarDayMillis =
-      this.dayMillis +
-      location.getAntimeridianAdjustment(this.getStartOfDay()) * DAY_MILLIS;
+    checkTimeZone(location.timeZone);
+    // Finding the start of the day is slow, so skip it where the adjustment is
+    // certain to be 0. UTC offsets run from -12 to +14 hours, so local mean
+    // time can be 20 hours from the clock only outside these longitudes.
+    const {longitude} = location;
+    const adjustment =
+      longitude > -90 && longitude < 120
+        ? 0
+        : location.getAntimeridianAdjustment(this.getStartOfDay());
+    this.solarDayMillis = this.dayMillis + adjustment * DAY_MILLIS;
   }
 
   /**

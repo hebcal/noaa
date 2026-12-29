@@ -141,3 +141,14 @@ test('invalid arguments are rejected', () => {
   const nowhere = new GeoLocation(null, 0, 0, 0, 'Not/A_Zone');
   assert.throws(() => new NOAACalculator(nowhere, new Date(2020, 5, 5)), RangeError);
 });
+
+test('the antimeridian adjustment is 0 wherever the calculator skips it', () => {
+  // The extremes of UTC offsets, at the edges of the longitudes that are skipped
+  const noon = new Date('2020-06-05T12:00:00Z');
+  for (const longitude of [-89.999, 0, 119.999]) {
+    for (const zone of ['Etc/GMT+12', 'Etc/GMT-14']) {
+      const gloc = new GeoLocation(null, 0, longitude, 0, zone);
+      assert.equal(gloc.getAntimeridianAdjustment(noon), 0);
+    }
+  }
+});
