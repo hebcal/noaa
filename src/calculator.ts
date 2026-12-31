@@ -49,7 +49,12 @@ type SolarEvent = 'sunrise' | 'sunset' | 'noon' | 'midnight';
 
 /** Returns midnight UTC on the calendar date that a `Date` has in local time */
 function localDateToDayMillis(date: Date): number {
-  return Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  // Not Date.UTC(), which reads the years 0-99 as 1900-1999
+  return new Date(0).setUTCFullYear(
+    date.getFullYear(),
+    date.getMonth(),
+    date.getDate()
+  );
 }
 
 /**

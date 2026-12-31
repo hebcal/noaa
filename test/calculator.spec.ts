@@ -51,6 +51,21 @@ test('twilights are the matching degree-based times', () => {
   same(calc.getEndAstronomicalTwilight(), calc.getSunsetOffsetByDegrees(108));
 });
 
+test('the years 1 to 99 are not read as 1901 to 1999', () => {
+  // Degree-based times from @hebcal/noaa 0.12
+  for (const [year, dawn] of [
+    [70, '0070-06-05T09:43:30.999Z'],
+    [99, '0099-06-05T09:43:39.183Z'],
+  ] as const) {
+    const date = new Date(2000, 5, 5);
+    date.setFullYear(year);
+    const calc = new NOAACalculator(denver, date);
+    assert.equal(iso(calc.getSunriseOffsetByDegrees(90 + 16.1)), dawn);
+    assert.equal(calc.getStartOfDay().getUTCFullYear(), year);
+    assert.equal(calc.getSunrise()?.getUTCFullYear(), year);
+  }
+});
+
 test('events that do not happen are null', () => {
   const calc = new NOAACalculator(norway, new Date(2017, 5, 21));
   assert.equal(calc.getSunrise(), null);
