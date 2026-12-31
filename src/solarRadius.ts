@@ -87,8 +87,10 @@ const LEAP_DAY = 59;
  */
 export function apparentSolarRadius(dayMillis: number): number {
   const year = new Date(dayMillis).getUTCFullYear();
-  const newYear = Date.UTC(year, 0, 1);
-  const daysInYear = (Date.UTC(year + 1, 0, 1) - newYear) / DAY_MILLIS;
+  // Not Date.UTC(), which reads the years 0-99 as 1900-1999
+  const newYear = new Date(0).setUTCFullYear(year, 0, 1);
+  const daysInYear =
+    (new Date(0).setUTCFullYear(year + 1, 0, 1) - newYear) / DAY_MILLIS;
   const day = (dayMillis - newYear) / DAY_MILLIS;
   const index = daysInYear === 366 && day >= LEAP_DAY ? day - 1 : day;
   return SOLAR_RADIUS_BY_DAY[index] ?? NaN;
