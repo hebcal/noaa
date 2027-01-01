@@ -5,6 +5,17 @@ export const HOUR_MILLIS = 3_600_000;
 /** Milliseconds in one 24-hour day */
 export const DAY_MILLIS = 86_400_000;
 
+/**
+ * Returns midnight UTC on a calendar date, as epoch milliseconds.
+ * @param month counting January as 0
+ */
+export function utcDayMillis(year: number, month: number, day: number): number {
+  // Date.UTC() is faster, but reads the years 0-99 as 1900-1999
+  return year >= 0 && year <= 99
+    ? new Date(0).setUTCFullYear(year, month, day)
+    : Date.UTC(year, month, day);
+}
+
 /** Building a formatter costs far more than using one, so keep one per zone. */
 const formatters = new Map<string, Intl.DateTimeFormat>();
 

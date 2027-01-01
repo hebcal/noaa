@@ -12,6 +12,7 @@ import {
   HOUR_MILLIS,
   MINUTE_MILLIS,
   checkTimeZone,
+  utcDayMillis,
   wallTimeToEpochMillis,
 } from './timezone.js';
 import {acosDegrees} from './trig.js';
@@ -49,12 +50,7 @@ type SolarEvent = 'sunrise' | 'sunset' | 'noon' | 'midnight';
 
 /** Returns midnight UTC on the calendar date that a `Date` has in local time */
 function localDateToDayMillis(date: Date): number {
-  // Not Date.UTC(), which reads the years 0-99 as 1900-1999
-  return new Date(0).setUTCFullYear(
-    date.getFullYear(),
-    date.getMonth(),
-    date.getDate()
-  );
+  return utcDayMillis(date.getFullYear(), date.getMonth(), date.getDate());
 }
 
 /**
