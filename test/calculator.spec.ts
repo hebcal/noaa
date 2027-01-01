@@ -66,6 +66,30 @@ test('the years 1 to 99 are not read as 1901 to 1999', () => {
   }
 });
 
+test('dates at the edges of the years 0 to 99 have a sunrise', () => {
+  // Near the date line, the solar day can be in the year before or after
+  const places = [
+    new GeoLocation('Apia', -13.8333, -171.7667, 0, 'Pacific/Apia'),
+    new GeoLocation('Honolulu', 21.3069, -157.8583, 0, 'Pacific/Honolulu'),
+    denver,
+  ];
+  for (const place of places) {
+    for (const [year, month, day] of [
+      [-1, 11, 31],
+      [0, 0, 1],
+      [0, 11, 31],
+      [99, 11, 31],
+      [100, 0, 1],
+    ] as const) {
+      const date = new Date(2000, 0, 1);
+      date.setFullYear(year, month, day);
+      const sunrise = new NOAACalculator(place, date).getSunrise();
+      assert.ok(sunrise, `${place.name} ${year}-${month + 1}-${day}`);
+      assert.ok(Math.abs(sunrise.getTime() - date.getTime()) < 3 * 86_400_000);
+    }
+  }
+});
+
 test('events that do not happen are null', () => {
   const calc = new NOAACalculator(norway, new Date(2017, 5, 21));
   assert.equal(calc.getSunrise(), null);
